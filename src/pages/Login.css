@@ -1,0 +1,678 @@
+
+/* ================================
+   BRANCHVAULT - LOGIN PAGE
+================================ */
+
+.bvl-page,
+.bvl-page * {
+  box-sizing: border-box;
+}
+
+.bvl-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 43% 57%;
+  background: #ffffff;
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: #242137;
+}
+
+/* LEFT BRAND SECTION */
+
+.bvl-brand {
+  position: relative;
+  min-height: 100vh;
+  padding: 42px 48px;
+  color: #ffffff;
+
+  background: linear-gradient(
+    145deg,
+    #291747 0%,
+    #50318b 45%,
+    #7950c4 100%
+  );
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.bvl-brand::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  top: -150px;
+  right: -140px;
+  pointer-events: none;
+}
+
+.bvl-brand::after {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  bottom: -100px;
+  left: -100px;
+  pointer-events: none;
+}
+
+/* BRAND LOGO */
+
+.bvl-logo {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  position: relative;
+  z-index: 1;
+}
+
+.bvl-logo-icon {
+  height: 52px;
+  width: 52px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 15px;
+  color: #ffd36b;
+  flex-shrink: 0;
+}
+
+.bvl-logo h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 750;
+  color: #ffffff;
+  letter-spacing: -0.5px;
+}
+
+.bvl-logo span {
+  color: #dbcef2;
+  font-size: 11px;
+}
+
+/* BRAND CONTENT */
+
+.bvl-brand-content {
+  position: relative;
+  z-index: 1;
+  margin: 45px 0;
+  animation: bvlFadeIn 0.7s ease;
+}
+
+.bvl-tag {
+  display: inline-block;
+  padding: 8px 13px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #e8ddff;
+}
+
+.bvl-brand-content h1 {
+  font-size: clamp(32px, 3.6vw, 54px);
+  font-weight: 750;
+  color: #ffffff;
+  letter-spacing: -1.8px;
+  line-height: 1.15;
+  margin: 25px 0 20px;
+}
+
+.bvl-brand-content h1 span {
+  color: #ffd36b;
+}
+
+.bvl-brand-content > p {
+  color: #e5d9f8;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 450px;
+}
+
+/* VISUAL FOLDER TREE */
+
+.bvl-tree {
+  margin: 35px 0;
+  padding: 30px 15px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+}
+
+.bvl-root {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.bvl-root svg,
+.bvl-branch svg {
+  filter: drop-shadow(
+    0 6px 7px rgba(0, 0, 0, 0.15)
+  );
+}
+
+.bvl-tree-line {
+  height: 30px;
+  width: 2px;
+  background: #bca6e5;
+  margin: auto;
+}
+
+.bvl-branches {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  position: relative;
+}
+
+.bvl-branches::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16.66%;
+  right: 16.66%;
+  height: 2px;
+  background: #bca6e5;
+}
+
+.bvl-branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.bvl-branch-line {
+  height: 25px;
+  width: 2px;
+  background: #bca6e5;
+}
+
+.bvl-features {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.bvl-features > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #e7dcf9;
+  font-size: 13px;
+}
+
+.bvl-features svg {
+  color: #ffd36b;
+  flex-shrink: 0;
+}
+
+.bvl-footer {
+  position: relative;
+  z-index: 1;
+  font-size: 11px;
+  color: #d7c9ef;
+}
+
+/* RIGHT LOGIN SECTION */
+
+.bvl-form-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 55px;
+  background: #ffffff;
+}
+
+.bvl-form-wrapper {
+  width: 100%;
+  max-width: 450px;
+  animation: bvlSlideUp 0.5s ease;
+}
+
+.bvl-form-icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 17px;
+  background: #f1eafa;
+  color: #8054c9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.bvl-welcome-tag {
+  color: #8054c9;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.bvl-form-wrapper h2 {
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 750;
+  color: #241d35;
+  letter-spacing: -1.3px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+.bvl-description {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #81798e;
+  margin: 0 0 35px;
+}
+
+/* FORM FIELDS */
+
+.bvl-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 24px;
+}
+
+.bvl-form-group label {
+  font-size: 13px;
+  font-weight: 650;
+  color: #3d354d;
+}
+
+.bvl-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.bvl-input-wrapper input {
+  width: 100%;
+  height: 54px;
+  padding: 0 45px;
+  font-family: inherit;
+  font-size: 14px;
+  background: #fcfbfe;
+  color: #393043;
+  border: 1px solid #e1dce9;
+  border-radius: 10px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.bvl-input-wrapper input::placeholder {
+  color: #a19aaa;
+}
+
+.bvl-input-wrapper input:hover {
+  border-color: #c8b6e2;
+}
+
+.bvl-input-wrapper input:focus {
+  background: #ffffff;
+  border-color: #9369d1;
+  box-shadow: 0 0 0 4px rgba(128, 84, 201, 0.09);
+}
+
+.bvl-input-icon {
+  position: absolute;
+  top: 50%;
+  left: 15px;
+  transform: translateY(-50%);
+  color: #9d90ad;
+  pointer-events: none;
+}
+
+.bvl-input-wrapper:focus-within .bvl-input-icon {
+  color: #8054c9;
+}
+
+.bvl-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  transform: translateY(-50%);
+  background: transparent;
+  color: #92879f;
+  padding: 4px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bvl-password-toggle:hover {
+  color: #8054c9;
+}
+
+/* FORGOT PASSWORD */
+
+.bvl-forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -8px;
+  margin-bottom: 25px;
+}
+
+.bvl-text-btn {
+  font-family: inherit;
+  background: transparent;
+  border: none;
+  color: #8054c9;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  padding: 0;
+}
+
+.bvl-text-btn:hover {
+  text-decoration: underline;
+}
+
+.bvl-text-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* LOGIN BUTTON */
+
+.bvl-submit-btn {
+  width: 100%;
+  min-height: 53px;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(
+    110deg,
+    #6842b1,
+    #8656ce
+  );
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(128, 84, 201, 0.2);
+  transition: all 0.2s ease;
+}
+
+.bvl-submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(128, 84, 201, 0.28);
+}
+
+.bvl-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* RESEND VERIFICATION */
+
+.bvl-resend-btn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 13px;
+  border: 1px solid #d9c8ed;
+  border-radius: 9px;
+  background: #f8f4fd;
+  color: #8054c9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bvl-resend-btn:hover:not(:disabled) {
+  background: #eee5fa;
+}
+
+.bvl-resend-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* REGISTRATION LINK */
+
+.bvl-register-link {
+  text-align: center;
+  margin: 28px 0;
+  font-size: 13px;
+  color: #8c8398;
+}
+
+.bvl-register-link a {
+  text-decoration: none;
+  color: #8054c9;
+  font-weight: 700;
+}
+
+.bvl-register-link a:hover {
+  text-decoration: underline;
+}
+
+/* SECURITY NOTICE */
+
+.bvl-security-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  background: #f7f3fc;
+  border: 1px solid #eae1f5;
+  border-radius: 11px;
+  padding: 17px;
+}
+
+.bvl-security-notice svg {
+  color: #8054c9;
+  flex-shrink: 0;
+}
+
+.bvl-security-notice strong {
+  color: #62429b;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.bvl-security-notice p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #89779f;
+}
+
+.bvl-secure-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #9c94a7;
+  margin-top: 25px;
+  text-align: center;
+}
+
+/* ALERT MESSAGES */
+
+.bvl-error,
+.bvl-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  margin-bottom: 22px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.bvl-error {
+  background: #fff1f2;
+  color: #b83244;
+  border: 1px solid #ffd5da;
+}
+
+.bvl-success {
+  background: #ecf9f0;
+  color: #237747;
+  border: 1px solid #cdebd8;
+}
+
+.bvl-error svg,
+.bvl-success svg {
+  flex-shrink: 0;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.bvl-page button:focus-visible,
+.bvl-page a:focus-visible {
+  outline: 2px solid #9369d1;
+  outline-offset: 4px;
+}
+
+/* ANIMATIONS */
+
+.bvl-spinner {
+  animation: bvlSpin 1s linear infinite;
+}
+
+@keyframes bvlSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bvlFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bvlSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE - TABLET */
+
+@media (max-width: 1100px) {
+  .bvl-brand {
+    padding: 35px 30px;
+  }
+
+  .bvl-form-section {
+    padding: 35px 30px;
+  }
+}
+
+/* RESPONSIVE - MOBILE */
+
+@media (max-width: 850px) {
+  .bvl-page {
+    grid-template-columns: 1fr;
+  }
+
+  .bvl-brand {
+    min-height: auto;
+    padding: 28px;
+  }
+
+  .bvl-brand-content {
+    margin: 25px 0 5px;
+  }
+
+  .bvl-brand-content h1 {
+    font-size: 35px;
+  }
+
+  .bvl-brand-content > p {
+    font-size: 13px;
+  }
+
+  .bvl-tree,
+  .bvl-features,
+  .bvl-footer {
+    display: none;
+  }
+
+  .bvl-form-section {
+    padding: 40px 25px;
+  }
+
+  .bvl-form-wrapper {
+    max-width: 500px;
+  }
+}
+
+@media (max-width: 520px) {
+  .bvl-brand {
+    padding: 23px 20px;
+  }
+
+  .bvl-brand-content h1 {
+    font-size: 30px;
+  }
+
+  .bvl-logo h2 {
+    font-size: 23px;
+  }
+
+  .bvl-form-section {
+    padding: 35px 20px;
+  }
+
+  .bvl-form-wrapper h2 {
+    font-size: 28px;
+  }
+
+  .bvl-input-wrapper input {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bvl-page *,
+  .bvl-page *::before,
+  .bvl-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
